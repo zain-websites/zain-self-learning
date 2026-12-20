@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ur"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zain — Self Learning</title>
+<meta name="description" content="Zain Akram ki Self Learning app: roz ka test, working plan aur pehla PKR 1,000,000 mission.">
+<meta name="theme-color" content="#f7f1e5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div id="boot"><img src="photo.jpg" alt="Zain"><p>App load ho rahi hai…</p></div>
+<header class="top"><img class="logo" src="photo.jpg" alt="Zain Akram">
+<div><b>ZAIN</b><span>Self Learning · Zain Websites</span></div>
+<button id="installBtn" hidden>Install karo</button></header>
+
+<main>
+<section class="tab active" id="tab-aaj">
+ <div class="hero card">
+  <div class="arch"><img src="photo.jpg" alt="Zain Akram"></div>
+  <p class="eyebrow">Sadiqabad, Pakistan → Worldwide</p>
+  <h1>Zain Akram</h1><p class="sub">Premium Websites Worldwide</p>
+  <div class="ringwrap"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="prog" id="ring"/></svg>
+  <div class="ringtxt"><b id="pct">0%</b><span>pehla mission</span></div></div>
+  <p class="money"><span id="earned">Rs 0</span> / Rs 1,000,000</p>
+  <div class="bar"><i id="barFill"></i></div>
+  <p class="muted">🔥 Streak: <b id="streak">0 din</b> · <span id="syncState">Data is mobile mein save hai</span></p>
+ </div>
+ <div class="card"><h2>Aaj ke non-negotiables</h2><div id="checks"></div></div>
+ <div class="card install"><h2>Mobile par download / install karo</h2>
+ <p>Chrome menu (⋮) → <b>Add to Home screen / Install app</b>. Zain ki photo wala icon home screen par aa jayega.</p></div>
+</section>
+
+<section class="tab" id="tab-system"><div class="card"><h2>Zain ka System</h2>
+<h3>Mentality</h3><ul><li>Regular working, koi idle din nahi.</li><li>Premium quality, shortcut nahi.</li><li>Demo itna professional ke client mana na kar sake, delivery demo se behtar.</li><li>Free aur legal route, paisa pehle kamana hai, kharch baad mein.</li><li>Har din seekhna, har din publish karna.</li></ul>
+<h3>Working method</h3><ol><li>Subah: aaj ka test + plan.</li><li>Din: 2–4 posts har platform, 2–3 books/products, gigs check.</li><li>Shaam: messages/orders check, scam se hoshiyar.</li><li>Raat: score, earning aur kal ka pehla kaam likho.</li></ol>
+<h3>Quality checklist</h3><ul><li>Har product ki apni alag matching photo.</li><li>Links, prices aur WhatsApp check.</li><li>Mobile par khud khol kar dekho.</li></ul></div></section>
+
+<section class="tab" id="tab-kaam"><div class="card"><h2>Kaam aur prices</h2>
+<div class="grid" id="services"></div></div>
+<div class="card"><h2>6 live digital products</h2><div id="products"></div>
+<p><a class="btn" href="https://whop.com/zain-websites/" target="_blank" rel="noopener">Whop store kholo</a></p></div>
+<div class="card"><h2>Platforms</h2><div id="platforms"></div></div></section>
+
+<section class="tab" id="tab-academy"><div class="card"><h2>AI Academy</h2>
+<p class="muted">Roz fresh 8 sawal. Jawab do, foran check hoga, phir aaj ki working plan milegi.</p>
+<p>Score history: <b id="scoreHist">abhi koi test nahi</b></p>
+<button class="btn big" id="startTest">Aaj ka test shuru karo</button>
+<div id="quiz"></div><div id="plan"></div></div>
+<div class="card"><h2>AI ustaad ki tips</h2><div id="tips"></div>
+<button class="btn" id="tipBtn">Aaj ki tip do</button><p id="tipOut" class="tip"></p></div></section>
+
+<section class="tab" id="tab-goal"><div class="card"><h2>Goal: pehla Rs 1,000,000</h2>
+<div id="milestones"></div>
+<h3>Earning add karo</h3>
+<label>Raqam (Rs)<input id="amt" type="number" min="1" inputmode="numeric" placeholder="5000"></label>
+<label>Kahan se aayi?<input id="src" type="text" placeholder="Website client / Whop sale"></label>
+<button class="btn big" id="addEarn">Earning save karo</button>
+<div id="earnList"></div></div></section>
+</main>
+
+<nav class="bottom">
+<button data-tab="aaj" class="on"><img src="photo.jpg" alt="">Aaj</button>
+<button data-tab="system">System</button><button data-tab="kaam">Kaam</button>
+<button data-tab="academy">AI Academy</button><button data-tab="goal">Goal</button>
+</nav>
+<script src="app.js"></script>
+</body></html>
