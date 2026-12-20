@@ -45,3 +45,17 @@ label{display:block;font-family:system-ui;margin:12px 0}input[type=number],input
 .bottom button.on{background:#f3e8cd;color:#2b2118;font-weight:700}
 .bottom img{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-6px;margin-right:4px}
 @media(max-width:480px){h1{font-size:34px}.grid{grid-template-columns:1fr}.arch{width:165px;height:210px}}
+textarea,select,input[type=date],input[type=file]{width:100%;padding:14px;border:1px solid #d9c48f;border-radius:12px;font-size:16px;margin-top:6px;background:#fff;font-family:system-ui}
+.btn.ghost{background:#fff;color:#2b2118;border:1px solid #d9c48f}
+.btn.small{padding:8px 14px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;gap:8px;align-items:center;border:1px solid #d9c48f;background:#fff;border-radius:99px;padding:8px 8px 8px 14px;margin:5px 4px;font-family:system-ui;font-size:14px}
+.chip button{border:0;background:#f3e8cd;border-radius:99px;width:28px;height:28px;cursor:pointer}
+.lesson{border:1px solid #eadfc2;border-radius:16px;padding:15px;margin:10px 0;background:#fff;font-family:system-ui}
+.lesson img{width:100%;border-radius:12px;margin-top:10px}
+.lesson .meta{color:#7a6748;font-size:13px}
+.viewbox{white-space:pre-wrap;font-family:system-ui;background:#f7f1e5;border-radius:12px;padding:14px;margin-top:10px;max-height:420px;overflow:auto}
+.ins{border:1px solid #eadfc2;border-radius:14px;padding:13px;margin:9px 0;background:#fff;font-family:system-ui}
+.tag{font-size:11px;background:#f3e8cd;border-radius:99px;padding:3px 9px;font-family:system-ui}
+#imgPreview img{width:100%;border-radius:14px;margin:8px 0;border:2px solid #e7d9b8}
+.install{border:2px solid #b08a3e;background:linear-gradient(180deg,#fffdf8,#f9efdb)}

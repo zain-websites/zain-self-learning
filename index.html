@@ -2,7 +2,7 @@
 <html lang="ur"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zain — Self Learning</title>
-<meta name="description" content="Zain Akram ki Self Learning app: roz ka test, working plan aur pehla PKR 1,000,000 mission.">
+<meta name="description" content="Zain Akram ki Self Learning app: AI Academy test, academy notes, roz ki working aur Muse ko instruction.">
 <meta name="theme-color" content="#f7f1e5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -14,6 +14,7 @@
 <button id="installBtn" hidden>Install karo</button></header>
 
 <main>
+<!-- ============ AAJ ============ -->
 <section class="tab active" id="tab-aaj">
  <div class="hero card">
   <div class="arch"><img src="photo.jpg" alt="Zain Akram"></div>
@@ -25,30 +26,89 @@
   <div class="bar"><i id="barFill"></i></div>
   <p class="muted">🔥 Streak: <b id="streak">0 din</b> · <span id="syncState">Data is mobile mein save hai</span></p>
  </div>
+
+ <div class="card install"><h2>📲 Mobile par download / install karo</h2>
+  <p><b>Android Chrome:</b> upar <b>⋮ menu</b> dabao → <b>Install app / Add to Home screen</b> → <b>Install</b>. Zain ki photo wala icon home screen par aa jayega aur app ki tarah khulegi.</p>
+  <button class="btn big" id="installBtn2">Abhi install karo</button>
+  <p class="muted" id="installHint">Agar button kaam na kare to Chrome menu wala tareeqa use karo. Ek dafa install ho jaye to app <b>offline</b> bhi khulti hai, notes aur test mobile mein save rehte hain.</p>
+ </div>
+
+ <div class="card"><h2>🤖 AI: Aaj ki working</h2>
+  <p class="muted" id="workIntro">AI ustaad ne aaj ka kaam bana diya hai. Tick karte jao.</p>
+  <div id="workList"></div>
+  <button class="btn" id="regenWork">Plan dobara banao</button>
+ </div>
+
  <div class="card"><h2>Aaj ke non-negotiables</h2><div id="checks"></div></div>
- <div class="card install"><h2>Mobile par download / install karo</h2>
- <p>Chrome menu (⋮) → <b>Add to Home screen / Install app</b>. Zain ki photo wala icon home screen par aa jayega.</p></div>
+
+ <div class="card"><h2>Zain ka System</h2>
+  <h3>Mentality</h3><ul><li>Regular working, koi idle din nahi.</li><li>Premium quality, shortcut nahi.</li><li>Demo itna professional ke client mana na kar sake, delivery demo se behtar.</li><li>Free aur legal route, paisa pehle kamana hai, kharch baad mein.</li></ul>
+  <h3>Roz ka tareeqa</h3><ol><li>Subah: AI Academy test + aaj ki working dekho.</li><li>Academy class ke baad screenshot/notes Academy tab mein add karo.</li><li>Din: posts, books, gigs, outreach.</li><li>Raat: score, earning aur kal ka test schedule karo.</li></ol>
+ </div>
 </section>
 
-<section class="tab" id="tab-system"><div class="card"><h2>Zain ka System</h2>
-<h3>Mentality</h3><ul><li>Regular working, koi idle din nahi.</li><li>Premium quality, shortcut nahi.</li><li>Demo itna professional ke client mana na kar sake, delivery demo se behtar.</li><li>Free aur legal route, paisa pehle kamana hai, kharch baad mein.</li><li>Har din seekhna, har din publish karna.</li></ul>
-<h3>Working method</h3><ol><li>Subah: aaj ka test + plan.</li><li>Din: 2–4 posts har platform, 2–3 books/products, gigs check.</li><li>Shaam: messages/orders check, scam se hoshiyar.</li><li>Raat: score, earning aur kal ka pehla kaam likho.</li></ol>
-<h3>Quality checklist</h3><ul><li>Har product ki apni alag matching photo.</li><li>Links, prices aur WhatsApp check.</li><li>Mobile par khud khol kar dekho.</li></ul></div></section>
+<!-- ============ ACADEMY ============ -->
+<section class="tab" id="tab-academy">
+ <div class="card"><h2>🎓 AI Academy</h2>
+  <p class="muted">Ye tumhara AI ustaad hai: roz test lega, academy notes se sawal banayega, kamzor topic batayega aur kal ki tayyari ka plan dega.</p>
+  <p>Score history: <b id="scoreHist">abhi koi test nahi</b></p>
+  <p id="weakOut" class="muted"></p>
+  <div id="scheduleOut"></div>
+  <button class="btn big" id="startTest">Aaj ka daily test shuru karo (8 sawal)</button>
+  <div id="quiz"></div><div id="plan"></div>
+ </div>
 
+ <div class="card"><h2>📚 Subjects</h2>
+  <p class="muted">Apne academy subjects add karo, naam badlo ya delete karo.</p>
+  <div id="subjectList"></div>
+  <label>Naya subject<input id="newSubject" type="text" placeholder="Masalan: English Grammar"></label>
+  <button class="btn big" id="addSubject">Subject add karo</button>
+ </div>
+
+ <div class="card"><h2>📝 Academy notes add karo</h2>
+  <p class="muted">Class ke baad page ka screenshot lo aur yahan add kar do, ya PDF lagao. AI inhi notes se tumhara test banayega, aaj ya kal ke liye.</p>
+  <label>Lesson ka title<input id="lesTitle" type="text" placeholder="Masalan: Present Indefinite Tense"></label>
+  <label>Subject<select id="lesSubject"></select></label>
+  <label>Date<input id="lesDate" type="date"></label>
+  <label>Notes likho / paste karo<textarea id="lesNotes" rows="6" placeholder="Class mein jo parha, yahan likho ya PDF se text aa jayega…"></textarea></label>
+  <label>📸 Screenshot / photo lagao<input id="lesImg" type="file" accept="image/*"></label>
+  <div id="imgPreview"></div>
+  <label>📄 PDF lagao<input id="lesPdf" type="file" accept="application/pdf"></label>
+  <p class="muted" id="pdfState"></p>
+  <button class="btn big" id="addLesson">Notes save karo</button>
+ </div>
+
+ <div class="card"><h2>🗂️ Mere notes</h2>
+  <label>Search karo<input id="lesSearch" type="text" placeholder="Title, subject ya lafz likho…"></label>
+  <div id="lessonList"></div>
+  <div id="lessonView"></div>
+ </div>
+
+ <div class="card"><h2>AI ustaad ki tip</h2>
+  <button class="btn" id="tipBtn">Aaj ki tip do</button><p id="tipOut" class="tip"></p></div>
+</section>
+
+<!-- ============ MUSE ============ -->
+<section class="tab" id="tab-muse">
+ <div class="card"><h2>✨ Muse ko instruction do</h2>
+  <p class="muted">Ye hissa <b>Muse</b> ke liye hai, AI Academy se alag. Yahan jo kaam likho ge wo Muse tak pohanch jayega. <b>Muse roz ye instructions check karega</b> aur kaam karke tumhein chat mein report dega.</p>
+  <label>Instruction likho<textarea id="insText" rows="4" placeholder="Masalan: Kal 2 nayi books publish karo aur LinkedIn post lagao"></textarea></label>
+  <button class="btn big" id="sendIns">Muse ko bhejo</button>
+  <p class="muted" id="insState"></p>
+  <p><a class="btn ghost" id="insWhats" href="#" target="_blank" rel="noopener">WhatsApp par bhi bhejo</a>
+     <button class="btn ghost" id="insCopy">Instruction copy karo</button></p>
+ </div>
+ <div class="card"><h2>Pending instructions</h2><div id="insList"></div></div>
+</section>
+
+<!-- ============ KAAM ============ -->
 <section class="tab" id="tab-kaam"><div class="card"><h2>Kaam aur prices</h2>
 <div class="grid" id="services"></div></div>
 <div class="card"><h2>6 live digital products</h2><div id="products"></div>
 <p><a class="btn" href="https://whop.com/zain-websites/" target="_blank" rel="noopener">Whop store kholo</a></p></div>
 <div class="card"><h2>Platforms</h2><div id="platforms"></div></div></section>
 
-<section class="tab" id="tab-academy"><div class="card"><h2>AI Academy</h2>
-<p class="muted">Roz fresh 8 sawal. Jawab do, foran check hoga, phir aaj ki working plan milegi.</p>
-<p>Score history: <b id="scoreHist">abhi koi test nahi</b></p>
-<button class="btn big" id="startTest">Aaj ka test shuru karo</button>
-<div id="quiz"></div><div id="plan"></div></div>
-<div class="card"><h2>AI ustaad ki tips</h2><div id="tips"></div>
-<button class="btn" id="tipBtn">Aaj ki tip do</button><p id="tipOut" class="tip"></p></div></section>
-
+<!-- ============ GOAL ============ -->
 <section class="tab" id="tab-goal"><div class="card"><h2>Goal: pehla Rs 1,000,000</h2>
 <div id="milestones"></div>
 <h3>Earning add karo</h3>
@@ -60,8 +120,10 @@
 
 <nav class="bottom">
 <button data-tab="aaj" class="on"><img src="photo.jpg" alt="">Aaj</button>
-<button data-tab="system">System</button><button data-tab="kaam">Kaam</button>
-<button data-tab="academy">AI Academy</button><button data-tab="goal">Goal</button>
+<button data-tab="academy">🎓 Academy</button>
+<button data-tab="muse">✨ Muse</button>
+<button data-tab="kaam">Kaam</button>
+<button data-tab="goal">Goal</button>
 </nav>
 <script src="app.js"></script>
 </body></html>
