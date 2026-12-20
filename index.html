@@ -11,7 +11,10 @@
 <div id="boot"><img src="photo.jpg" alt="Zain"><p>App load ho rahi hai…</p></div>
 <header class="top"><img class="logo" src="photo.jpg" alt="Zain Akram">
 <div><b>ZAIN</b><span>Self Learning · Zain Websites</span></div>
+<label class="voicelang" title="Voice ki zuban">🎤<select id="voiceLang" aria-label="Voice language">
+<option value="ur-PK">Urdu</option><option value="en-US">English</option></select></label>
 <button id="installBtn" hidden>Install karo</button></header>
+<div id="voiceToast" role="status" aria-live="polite" hidden></div>
 
 <main>
 <!-- ============ AAJ ============ -->
@@ -36,7 +39,8 @@
  <div class="card"><h2>🤖 AI: Aaj ki working</h2>
   <p class="muted" id="workIntro">AI ustaad ne aaj ka kaam bana diya hai. Tick karte jao.</p>
   <div id="workList"></div>
-  <button class="btn" id="regenWork">Plan dobara banao</button>
+  <div class="row"><button class="btn" id="regenWork">Plan dobara banao</button>
+  <button class="btn ghost" type="button" data-speak-target="workList">🔊 Plan sunao</button></div>
  </div>
 
  <div class="card"><h2>Aaj ke non-negotiables</h2><div id="checks"></div></div>
@@ -62,15 +66,18 @@
   <p class="muted">Apne academy subjects add karo, naam badlo ya delete karo.</p>
   <div id="subjectList"></div>
   <label>Naya subject<input id="newSubject" type="text" placeholder="Masalan: English Grammar"></label>
+  <button class="micbtn" type="button" data-voice="newSubject">🎤 Bol kar likho</button>
   <button class="btn big" id="addSubject">Subject add karo</button>
  </div>
 
  <div class="card"><h2>📝 Academy notes add karo</h2>
   <p class="muted">Class ke baad page ka screenshot lo aur yahan add kar do, ya PDF lagao. AI inhi notes se tumhara test banayega, aaj ya kal ke liye.</p>
   <label>Lesson ka title<input id="lesTitle" type="text" placeholder="Masalan: Present Indefinite Tense"></label>
+  <button class="micbtn" type="button" data-voice="lesTitle">🎤 Bol kar likho</button>
   <label>Subject<select id="lesSubject"></select></label>
   <label>Date<input id="lesDate" type="date"></label>
   <label>Notes likho / paste karo<textarea id="lesNotes" rows="6" placeholder="Class mein jo parha, yahan likho ya PDF se text aa jayega…"></textarea></label>
+  <button class="micbtn" type="button" data-voice="lesNotes">🎤 Bol kar notes likho</button>
   <label>📸 Screenshot / photo lagao<input id="lesImg" type="file" accept="image/*"></label>
   <div id="imgPreview"></div>
   <label>📄 PDF lagao<input id="lesPdf" type="file" accept="application/pdf"></label>
@@ -85,14 +92,17 @@
  </div>
 
  <div class="card"><h2>AI ustaad ki tip</h2>
-  <button class="btn" id="tipBtn">Aaj ki tip do</button><p id="tipOut" class="tip"></p></div>
+  <div class="row"><button class="btn" id="tipBtn">Aaj ki tip do</button>
+  <button class="btn ghost" type="button" data-speak-target="tipOut">🔊 Tip sunao</button></div><p id="tipOut" class="tip"></p></div>
 </section>
 
 <!-- ============ MUSE ============ -->
 <section class="tab" id="tab-muse">
  <div class="card"><h2>✨ Muse ko instruction do</h2>
   <p class="muted">Ye hissa <b>Muse</b> ke liye hai, AI Academy se alag. Yahan jo kaam likho ge wo Muse tak pohanch jayega. <b>Muse roz ye instructions check karega</b> aur kaam karke tumhein chat mein report dega.</p>
-  <label>Instruction likho<textarea id="insText" rows="4" placeholder="Masalan: Kal 2 nayi books publish karo aur LinkedIn post lagao"></textarea></label>
+  <label>Instruction likho ya bolo<textarea id="insText" rows="4" placeholder="Masalan: Kal 2 nayi books publish karo aur LinkedIn post lagao"></textarea></label>
+  <button class="micbtn big-mic" type="button" data-voice="insText">🎤 Bol kar Muse ko message karo</button>
+  <p class="muted">Mic dabao, Urdu ya English mein bolo, alfaaz khud likhe jayenge. Phir "Muse ko bhejo" dabao.</p>
   <button class="btn big" id="sendIns">Muse ko bhejo</button>
   <p class="muted" id="insState"></p>
   <p><a class="btn ghost" id="insWhats" href="#" target="_blank" rel="noopener">WhatsApp par bhi bhejo</a>
@@ -114,6 +124,7 @@
 <h3>Earning add karo</h3>
 <label>Raqam (Rs)<input id="amt" type="number" min="1" inputmode="numeric" placeholder="5000"></label>
 <label>Kahan se aayi?<input id="src" type="text" placeholder="Website client / Whop sale"></label>
+<button class="micbtn" type="button" data-voice="src">🎤 Bol kar likho</button>
 <button class="btn big" id="addEarn">Earning save karo</button>
 <div id="earnList"></div></div></section>
 </main>

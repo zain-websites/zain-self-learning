@@ -236,11 +236,13 @@ function ask(){
   const q=quiz[qi];
   let html=`<p class="eyebrow">Sawal ${qi+1}/${quiz.length} · ${esc(q.subject)}</p><h3>${esc(q.q)}</h3>`;
   if(q.type==='mcq')html+=q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('');
-  else html+=`<label>Tumhara jawab<textarea id="shortAns" rows="3" placeholder="Apne alfaaz mein likho…"></textarea></label>
+  else html+=`<label>Tumhara jawab<textarea id="shortAns" rows="3" placeholder="Apne alfaaz mein likho ya mic se bolo…"></textarea></label>
+    <button class="micbtn" type="button" data-voice="shortAns">🎤 Bol kar jawab do</button>
     <button class="btn big" id="checkShort">Jawab check karo</button>`;
   $('quiz').innerHTML=html+'<div id="exp"></div>';
   const reveal=ok=>{if(ok)score++;else weak.push(q.subject);
     $('exp').innerHTML=`<p class="explain">${ok?'✅ Sahi!':'❌ Ghalat / adhoora.'} ${esc(q.exp)}</p>
+      <button class="btn ghost small" type="button" data-speak-target="exp">🔊 Samjhaya sunao</button>
       <button class="btn big" id="nextQ">${qi===quiz.length-1?'Result dekho':'Agla sawal'}</button>`;
     $('nextQ').onclick=()=>{qi++;ask();};};
   if(q.type==='mcq')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
@@ -260,7 +262,8 @@ function finish(){
     <li>Aaj seekhna: <b>${esc(focus)}</b> par 20 minute focus${weak.length?' (aaj yahi kamzor raha)':''}.</li>
     <li>Aaj ki working: Aaj tab par AI plan tick karo — posts, books, gigs, outreach.</li>
     <li>Kal academy ki tayyari: aaj ke notes ek dafa parho, kal ka test schedule karo taake class mein confident jao.</li>
-    <li>Kal subah pehla kaam: scheduled test, phir posts.</li></ul></div>`;
+    <li>Kal subah pehla kaam: scheduled test, phir posts.</li></ul>
+    <button class="btn ghost small" type="button" data-speak-target="plan">🔊 Plan sunao</button></div>`;
   renderHome();renderWork();
 }
 const TIPS=['Aaj ek purane prospect ko naram follow-up bhejo.','Post mein hamesha ek saaf faida aur ek link rakho.',
@@ -331,6 +334,83 @@ function renderHome(){
 }
 function renderAll(){renderHome();renderWork();renderSubjects();renderLessons();renderSchedule();renderIns();}
 renderAll();pull();pullIns();
+
+
+/* ---------- Voice input (bol kar likho) + voice playback ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recog=null,voiceBtn=null,voiceField=null,voiceBase='',voiceFinal='',voiceWanted=false;
+function voiceToast(msg,ms){const t=$('voiceToast');if(!t)return;
+  t.textContent=msg;t.hidden=false;clearTimeout(t._h);
+  t._h=setTimeout(()=>{t.hidden=true;},ms||4200);}
+function voiceLang(){const el=$('voiceLang');return (el&&el.value)||S.voiceLang||'ur-PK';}
+(function initVoiceLang(){const el=$('voiceLang');if(!el)return;
+  el.value=S.voiceLang==='en-US'?'en-US':'ur-PK';
+  el.onchange=()=>{S.voiceLang=el.value;save();
+    voiceToast(el.value==='ur-PK'?'🎤 Voice zuban: Urdu. Mic dabao aur bolo.':'🎤 Voice language: English. Tap the mic and speak.');};})();
+function stopVoice(silent){voiceWanted=false;
+  if(recog){try{recog.stop();}catch(e){}}
+  if(voiceBtn){voiceBtn.classList.remove('listening');
+    voiceBtn.innerHTML=voiceBtn.dataset.label||'🎤 Bol kar likho';}
+  recog=null;voiceBtn=null;voiceField=null;
+  if(!silent)voiceToast('⏹ Voice band kar di. Jo likha gaya wo box mein hai, check karke bhejo.');}
+function startVoice(btn,field){
+  if(!SR){voiceToast('⚠️ Is browser mein voice typing nahi chalti. Mobile par Chrome mein app kholo, wahan mic chalega. Tab tak likh kar bhejo.',6500);return;}
+  if(voiceBtn===btn){stopVoice();return;}
+  stopVoice(true);
+  voiceBtn=btn;voiceField=field;voiceWanted=true;voiceFinal='';
+  btn.dataset.label=btn.dataset.label||btn.innerHTML;
+  voiceBase=field.value?field.value.replace(/\s+$/,'')+' ':'';
+  recog=new SR();
+  recog.lang=voiceLang();recog.continuous=true;recog.interimResults=true;recog.maxAlternatives=1;
+  recog.onstart=()=>{btn.classList.add('listening');btn.innerHTML='🔴 Sun raha hoon… Roko';
+    voiceToast(voiceLang()==='ur-PK'?'🎤 Sun raha hoon, bolo… Alfaaz box mein likhe jayenge. Rokne ke liye mic dobara dabao.':'🎤 Listening, speak now… Tap the mic again to stop.');};
+  recog.onresult=e=>{let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const r=e.results[i];
+      if(r.isFinal)voiceFinal+=r[0].transcript.trim()+' ';
+      else interim+=r[0].transcript;}
+    field.value=voiceBase+voiceFinal+interim;
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+    field.scrollTop=field.scrollHeight;};
+  recog.onerror=e=>{const err=e.error||'';
+    if(err==='not-allowed'||err==='service-not-allowed')
+      voiceToast('⚠️ Mic ki ijazat nahi mili. Browser mein mic allow karo (address bar ke paas 🔒/🎤), phir mic dobara dabao.',7000);
+    else if(err==='audio-capture')
+      voiceToast('⚠️ Mic nahi mila. Mobile ka mic check karo, phir dobara try karo.',6000);
+    else if(err==='no-speech')
+      voiceToast('🎤 Awaz nahi aayi. Mic ke qareeb bol kar dobara try karo.',5000);
+    else if(err==='network')
+      voiceToast('⚠️ Voice ke liye internet chahiye. Internet check karke dobara bolo.',6000);
+    else if(err!=='aborted')
+      voiceToast('⚠️ Voice ruk gayi ('+err+'). Mic dobara dabao, ya likh kar bhejo.',6000);
+    if(err!=='no-speech')stopVoice(true);};
+  recog.onend=()=>{if(voiceWanted&&recog){/* Chrome khud band kar de to dobara suno */
+      try{recog.start();return;}catch(e){}}
+    if(voiceBtn)stopVoice(true);};
+  try{recog.start();}
+  catch(e){stopVoice(true);voiceToast('⚠️ Voice shuru nahi hui. Ek second ruk kar mic dobara dabao.',5000);}
+}
+document.addEventListener('click',e=>{
+  const mb=e.target.closest('[data-voice]');
+  if(mb){const f=$(mb.dataset.voice);if(f)startVoice(mb,f);return;}
+  const sb=e.target.closest('[data-speak-target]');
+  if(sb){const el=$(sb.dataset.speakTarget);
+    speakText(el?el.innerText:'');}
+});
+function speakText(text){
+  text=String(text||'').replace(/\s+/g,' ').trim();
+  if(!text){voiceToast('🔊 Sunane ke liye abhi kuch nahi hai. Pehle plan/test banao.');return;}
+  if(!('speechSynthesis' in window)){voiceToast('⚠️ Is browser mein awaz sunane ki sahulat nahi. Chrome mein kholo.');return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text.slice(0,900));
+  u.lang=voiceLang();u.rate=.95;
+  const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith(u.lang.slice(0,2)));
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
+  voiceToast('🔊 Suna raha hoon… Band karne ke liye speaker dobara dabao ya page badlo.',3000);
+}
+if(!SR)document.querySelectorAll('[data-voice]').forEach(b=>{
+  b.title='Voice typing ke liye Chrome use karo';});
 
 /* ---------- PWA install + service worker ---------- */
 let deferred;

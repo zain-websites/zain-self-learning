@@ -59,3 +59,17 @@ textarea,select,input[type=date],input[type=file]{width:100%;padding:14px;border
 .tag{font-size:11px;background:#f3e8cd;border-radius:99px;padding:3px 9px;font-family:system-ui}
 #imgPreview img{width:100%;border-radius:14px;margin:8px 0;border:2px solid #e7d9b8}
 .install{border:2px solid #b08a3e;background:linear-gradient(180deg,#fffdf8,#f9efdb)}
+
+/* Voice input / playback */
+.voicelang{display:flex;align-items:center;gap:4px;margin:0 0 0 auto;font-family:system-ui;font-size:15px}
+.voicelang select{width:auto;margin:0;padding:7px 8px;border-radius:99px;font-size:13px}
+#installBtn{margin-left:8px}
+.micbtn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#fffdf8,#f3e8cd);color:#2b2118;border:1.5px solid #b08a3e;border-radius:99px;padding:11px 18px;font-family:system-ui;font-weight:700;font-size:14px;cursor:pointer;margin:2px 0 12px;box-shadow:0 6px 16px #8a6d2f22;transition:transform .15s}
+.micbtn:active{transform:scale(.97)}
+.micbtn.big-mic{width:100%;justify-content:center;padding:16px;font-size:16px;background:linear-gradient(180deg,#e3c27a,#b08a3e);color:#2b2118}
+.micbtn.listening{background:linear-gradient(180deg,#c0392b,#96281b);border-color:#96281b;color:#fff;animation:micpulse 1s infinite}
+@keyframes micpulse{0%{box-shadow:0 0 0 0 #c0392b66}70%{box-shadow:0 0 0 16px #c0392b00}100%{box-shadow:0 0 0 0 #c0392b00}}
+.micbtn:disabled{opacity:.55;cursor:not-allowed}
+#voiceToast{position:fixed;left:14px;right:14px;bottom:96px;z-index:60;max-width:692px;margin:auto;background:#2b2118;color:#f7f1e5;border:1px solid #b08a3e;border-radius:16px;padding:14px 18px;font-family:system-ui;font-size:15px;box-shadow:0 18px 40px #0005;animation:up .3s ease}
+#voiceToast[hidden]{display:none}
+@media(max-width:480px){.top b{letter-spacing:.2em;font-size:15px}.top span{font-size:11px}.voicelang select{padding:6px 4px}}
