@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f1e5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
 </head><body>
 <div id="boot"><img src="photo.jpg" alt="Zain"><p>App load ho rahi hai…</p></div>
 <header class="top"><img class="logo" src="photo.jpg" alt="Zain Akram">
@@ -136,5 +136,77 @@
 <button data-tab="kaam">Kaam</button>
 <button data-tab="goal">Goal</button>
 </nav>
-<script src="app.js"></script>
+
+<script>
+/* Voice mic: inline + independent of app.js, taake cached/error wali app.js mic na roke */
+(function(){
+'use strict';
+window.__voiceInit=true;
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var recog=null,btn=null,field=null,base='',finalTxt='',wanted=false,lastTap=0;
+function $(id){return document.getElementById(id);}
+function toast(msg,ms){var t=$('voiceToast');if(!t){t=document.createElement('div');t.id='voiceToast';t.setAttribute('role','status');document.body.appendChild(t);}
+  t.textContent=msg;t.hidden=false;t.style.display='block';clearTimeout(t._h);
+  t._h=setTimeout(function(){t.hidden=true;t.style.display='none';},ms||4500);}
+function lang(){var el=$('voiceLang');return (el&&el.value)||'ur-PK';}
+try{var st=JSON.parse(localStorage.getItem('zain-self-learning')||'{}');
+  var sel=$('voiceLang');if(sel&&st.voiceLang)sel.value=st.voiceLang;
+  if(sel)sel.addEventListener('change',function(){try{var s=JSON.parse(localStorage.getItem('zain-self-learning')||'{}');s.voiceLang=sel.value;localStorage.setItem('zain-self-learning',JSON.stringify(s));}catch(e){}
+    toast(sel.value==='ur-PK'?'🎤 Voice zuban: Urdu. Mic dabao aur bolo.':'🎤 Voice language: English. Tap the mic and speak.');});
+}catch(e){}
+function stop(silent){wanted=false;if(recog){try{recog.stop();}catch(e){}}
+  if(btn){btn.classList.remove('listening');btn.innerHTML=btn.getAttribute('data-label')||'🎤 Bol kar likho';}
+  recog=null;btn=null;field=null;
+  if(!silent)toast('⏹ Voice band kar di. Jo likha gaya wo box mein hai, check karke bhejo.');}
+function start(b,f){
+  /* Immediate visible feedback, har haal mein */
+  b.setAttribute('data-label',b.getAttribute('data-label')||b.innerHTML);
+  if(btn===b){stop();return;}
+  stop(true);btn=b;field=f;wanted=true;finalTxt='';
+  b.classList.add('listening');b.innerHTML='🎤 Mic khul raha hai…';
+  toast('🎤 Mic khul raha hai… ijazat mange to Allow dabao, phir bolo.');
+  if(navigator.vibrate)try{navigator.vibrate(30);}catch(e){}
+  if(!SR){stop(true);toast('⚠️ Is browser/app mein voice typing nahi chalti. App ko mobile Chrome mein kholo: zain-websites.github.io/zain-self-learning — wahan mic chalega. Tab tak likh kar bhejo.',7000);return;}
+  base=f.value?f.value.replace(/\s+$/,'')+' ':'';
+  try{recog=new SR();}catch(e){stop(true);toast('⚠️ Voice shuru nahi hui. Chrome mein khol kar mic dobara dabao.',6000);return;}
+  recog.lang=lang();recog.continuous=true;recog.interimResults=true;recog.maxAlternatives=1;
+  recog.onstart=function(){if(btn){btn.innerHTML='🔴 Sun raha hoon… Roko';}
+    toast(lang()==='ur-PK'?'🎤 Sun raha hoon, bolo… Alfaaz box mein likhe jayenge. Rokne ke liye mic dobara dabao.':'🎤 Listening, speak now… Tap the mic again to stop.');};
+  recog.onresult=function(e){var interim='';
+    for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];
+      if(r.isFinal)finalTxt+=r[0].transcript.trim()+' ';else interim+=r[0].transcript;}
+    if(field){field.value=base+finalTxt+interim;
+      try{field.dispatchEvent(new Event('input',{bubbles:true}));}catch(err){}
+      field.scrollTop=field.scrollHeight;}};
+  recog.onerror=function(e){var err=(e&&e.error)||'';
+    if(err==='not-allowed'||err==='service-not-allowed')toast('⚠️ Mic ki ijazat nahi mili. Chrome mein address bar ke paas 🔒 dabao → Permissions → Microphone Allow karo, phir mic dobara dabao.',8000);
+    else if(err==='audio-capture')toast('⚠️ Mic nahi mila. Mobile ka mic check karo, phir dobara try karo.',6000);
+    else if(err==='no-speech')toast('🎤 Awaz nahi aayi. Mic ke qareeb bol kar dobara try karo.',5000);
+    else if(err==='network')toast('⚠️ Voice ke liye internet chahiye. Internet check karke dobara bolo.',6000);
+    else if(err!=='aborted')toast('⚠️ Voice ruk gayi ('+err+'). Mic dobara dabao, ya likh kar bhejo.',6000);
+    if(err!=='no-speech')stop(true);};
+  recog.onend=function(){if(wanted&&recog){try{recog.start();return;}catch(e){}}if(btn)stop(true);};
+  try{recog.start();}catch(e){stop(true);toast('⚠️ Voice shuru nahi hui. Ek second ruk kar mic dobara dabao.',5000);}
+}
+function speak(text){text=String(text||'').replace(/\s+/g,' ').trim();
+  if(!text){toast('🔊 Sunane ke liye abhi kuch nahi hai. Pehle plan/test banao.');return;}
+  if(!('speechSynthesis' in window)){toast('⚠️ Is browser mein awaz sunane ki sahulat nahi. Chrome mein kholo.');return;}
+  speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text.slice(0,900));
+  u.lang=lang();u.rate=.95;speechSynthesis.speak(u);
+  toast('🔊 Suna raha hoon…',3000);}
+function handle(e){
+  var t=e.target;if(t&&t.nodeType===3)t=t.parentElement;
+  var mb=t&&t.closest?t.closest('[data-voice]'):null;
+  if(mb){e.preventDefault();var now=Date.now();if(now-lastTap<350)return;lastTap=now;
+    var f=$(mb.getAttribute('data-voice'));
+    if(f)start(mb,f);else toast('⚠️ Likhne wala box nahi mila. Page refresh karke dobara try karo.',5000);
+    return;}
+  var sb=t&&t.closest?t.closest('[data-speak-target]'):null;
+  if(sb){var el=$(sb.getAttribute('data-speak-target'));speak(el?el.innerText:'');}
+}
+document.addEventListener('click',handle,true);
+window.__voiceToast=toast;
+})();
+</script>
+<script src="app.js?v=4"></script>
 </body></html>

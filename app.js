@@ -390,7 +390,7 @@ function startVoice(btn,field){
   try{recog.start();}
   catch(e){stopVoice(true);voiceToast('⚠️ Voice shuru nahi hui. Ek second ruk kar mic dobara dabao.',5000);}
 }
-document.addEventListener('click',e=>{
+if(!window.__voiceInit)document.addEventListener('click',e=>{
   const mb=e.target.closest('[data-voice]');
   if(mb){const f=$(mb.dataset.voice);if(f)startVoice(mb,f);return;}
   const sb=e.target.closest('[data-speak-target]');
@@ -419,5 +419,7 @@ async function doInstall(){if(deferred){deferred.prompt();await deferred.userCho
   else{$('installHint').innerHTML='Chrome mein upar <b>⋮ menu</b> dabao → <b>Install app / Add to Home screen</b> → <b>Install</b>. Icon home screen par aa jayega.';
     $('installHint').scrollIntoView({behavior:'smooth'});}}
 $('installBtn').onclick=doInstall;$('installBtn2').onclick=doInstall;
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){let swReloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!swReloaded&&sessionStorage.getItem('sw-v4')){swReloaded=true;location.reload();}sessionStorage.setItem('sw-v4','1');});
+  navigator.serviceWorker.register('sw.js?v=4').then(r=>r.update()).catch(()=>{});}
 setTimeout(()=>{const b=$('boot');if(b){b.style.opacity=0;setTimeout(()=>b.remove(),550);}},450);
